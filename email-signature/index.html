@@ -21,6 +21,10 @@
     button:hover { background: #ff7a1a; }
     button:focus-visible { outline: 2px solid #ff7a1a; outline-offset: 3px; }
     ol { color: #b3a1ab; line-height: 1.8; padding-left: 20px; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 12px; }
+    .downloads a { color: #f6eef2; border: 1px solid rgb(246 238 242 / .3); border-radius: 999px; padding: 10px 18px; text-decoration: none; font-weight: 600; }
+    .downloads a:hover { border-color: #ff7a1a; color: #ff7a1a; }
+    .downloads a:focus-visible { outline: 2px solid #ff7a1a; outline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -123,6 +127,19 @@
       <li>Click a copy button above.</li>
       <li>Open your email client's signature settings (Gmail: Settings, See all settings, Signature. Outlook: Settings, Mail, Compose and reply).</li>
       <li>Paste with Ctrl+V (Cmd+V on Mac) and save.</li>
+    </ol>
+
+    <h2>On your phone (Outlook mobile)</h2>
+    <p class="lead">Outlook for iOS and Android doesn't keep HTML signatures, so use the signature as an image, with your contact details as text underneath so they stay tappable.</p>
+    <p class="downloads">
+      <a href="https://www.joaquinpuente.dev/email/assets/signature_dark-v2.png" download>Download dark image</a>
+      <a href="https://www.joaquinpuente.dev/email/assets/signature_light-v2.png" download>Download light image</a>
+      <a href="signature.txt" download>Download text version</a>
+    </p>
+    <ol>
+      <li>Save the image to OneDrive (or your phone).</li>
+      <li>In Outlook mobile, open Settings, Signature, and insert the image.</li>
+      <li>Below it, paste the lines from the text version.</li>
     </ol>
   </div>
   <script>
