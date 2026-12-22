@@ -1,0 +1,120 @@
+{
+  "lang": "en",
+  "file": "JoaquinPuente_CV_EN.pdf",
+  "first_name": "Joaquín",
+  "last_name": "Puente",
+  "role": "Full Stack Software Engineer",
+  "degrees": "Computer Science Engineer and Applied Mathematician",
+  "labels": {
+    "about": "About me",
+    "contact": "Contact",
+    "tech": "Technologies",
+    "skills": "Skills",
+    "languages": "Languages",
+    "experience": "Experience",
+    "education": "Education",
+    "certifications": "Certifications",
+    "references": "References",
+    "phone": "Phone",
+    "email": "Email",
+    "page": "Page"
+  },
+  "about": "I'm a full stack developer with a background in computer science and mathematics, so I think like a mathematician and solve like an engineer. I like hard problems, the kind that make you understand why something works. These days I build AI agents and operations systems that take manual work off people's plates, and every project leaves me learning something new.",
+  "contact": [
+    { "icon": "phone", "text": "+502 5882-2503", "href": "tel:+50258822503" },
+    { "icon": "mail", "text": "joaquin.puenteg@outlook.com", "href": "mailto:joaquin.puenteg@outlook.com" },
+    { "icon": "globe", "text": "joaquinpuente.dev", "href": "https://www.joaquinpuente.dev" },
+    { "icon": "linkedin", "text": "in/joaquin-puente", "href": "https://www.linkedin.com/in/joaquin-puente/" },
+    { "icon": "github", "text": "github.com/Its-Japo", "href": "https://github.com/Its-Japo" },
+    { "icon": "pin", "text": "Fraijanes, Guatemala" }
+  ],
+  "tech": ["TypeScript", "React", "Next.js", "Angular", "Vue", "Node.js", "Python", "FastAPI", "Java", "Spring Boot", "Rust", "Go", "PostgreSQL", "MySQL", "MongoDB", "DynamoDB", "AWS", "Google Cloud", "Docker", "Terraform"],
+  "skills": [
+    "Problem abstraction and solving",
+    "Statistical analysis",
+    "GNU/Linux systems",
+    "Database design and management",
+    "Testing with Postman and Appium",
+    "Microsoft Office"
+  ],
+  "languages": [
+    { "name": "Spanish", "level": "Native" },
+    { "name": "English", "level": "Advanced" }
+  ],
+  "experience": [
+    {
+      "company": "Paggo",
+      "role": "Full Stack Developer",
+      "dates": "Mar 2025 – Present",
+      "summary": "I turn business requirements into features for the Paggo app: I build them, test them, and ship them so every merchant transaction gets simpler.",
+      "bullets": [
+        "Built AI agents that took over back office work the team used to do by hand.",
+        "Added security features to the mobile app.",
+        "Plan and ship work in Scrum sprints with the product team."
+      ]
+    },
+    {
+      "company": "Logiaduanas",
+      "tag": "Freelance",
+      "role": "Full Stack Developer",
+      "dates": "Dec 2025 – Present",
+      "summary": "Built Logiaduanas' core operations system, where every customs procedure for their clients is managed. The goal is to modernize and automate customs work in Guatemala."
+    },
+    {
+      "company": "Alfoil",
+      "tag": "Freelance",
+      "role": "Full Stack Developer",
+      "dates": "Aug 2026 – Present",
+      "summary": "Built Alfoil's core operations system to track factory production in real time, with inventory, HR, customers, and invoicing in one place."
+    },
+    {
+      "company": "Calzado Roy",
+      "role": "Developer",
+      "dates": "Dec 2024 – Feb 2025",
+      "summary": "Designed, led, and built full stack projects for internal use across the company, and gave IT support to its stores."
+    },
+    {
+      "company": "Evoluciona",
+      "role": "Internal Technician",
+      "dates": "Nov 2021 – Jun 2023",
+      "summary": "Kept internal technical operations in order and made processes more efficient: network monitoring, support for the technical team, software rollouts, and internal control tools."
+    }
+  ],
+  "education": [
+    {
+      "school": "Universidad del Valle de Guatemala",
+      "degree": "B.S. in Computer Science and Information Technology Engineering",
+      "dates": "2022 – 2026"
+    },
+    {
+      "school": "Universidad del Valle de Guatemala",
+      "degree": "B.S. in Applied Mathematics",
+      "dates": "2022 – Present"
+    }
+  ],
+  "certifications": [
+    { "name": "SOC Cybersecurity", "issuer": "IRSI, SISAP", "year": "2026" },
+    { "name": "React Developer, Mid Level", "issuer": "Certificates.dev", "year": "2026" },
+    { "name": "Google Project Management", "issuer": "Coursera", "year": "2025" },
+    { "name": "AWS Cloud Solutions Architect", "issuer": "Coursera", "year": "2025" },
+    { "name": "Master in JavaScript: MEAN Stack", "issuer": "Udemy", "year": "2023" },
+    { "name": "QNAP Partner", "issuer": "Evoluciona", "year": "2022" },
+    { "name": "Adobe Photoshop", "issuer": "Colegio Metropolitano", "year": "2020" },
+    { "name": "Microsoft Word, Excel, and PowerPoint", "issuer": "Colegio Metropolitano", "year": "2019 – 2020" }
+  ],
+  "references": [
+    {
+      "name": "Wilmer García",
+      "role": "IT Director",
+      "company": "Internacional de Calzado S.A.",
+      "phone": "4658-4746",
+      "email": "informatica.tiendas@calzadoroy.com"
+    },
+    {
+      "name": "Oswaldo Sánchez",
+      "role": "General Manager",
+      "company": "Evolución de Negocios S.A.",
+      "email": "osanchez@evoluciona.com.gt"
+    }
+  ]
+}
