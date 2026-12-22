@@ -1,0 +1,19 @@
+{
+  "holder": "NOMBRE DEL TITULAR",
+  "currency_label": "Moneda: Quetzales",
+  "intro": "Las cuentas a las cuales se puede hacer el pago de los servicios se detallan a continuación.",
+  "accounts": [
+    {
+      "bank": "Banco Industrial (Monetaria)",
+      "number": "0000000000",
+      "logo": "banco_industrial.png",
+      "logo_width_cm": 2.6
+    },
+    {
+      "bank": "Banco Promérica (Ahorro)",
+      "number": "00000000000000",
+      "logo": "banco_promerica.png",
+      "logo_width_cm": 3.7
+    }
+  ]
+}

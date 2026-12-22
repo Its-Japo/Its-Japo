@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+output/
+
+# Client quotations and personal data stay local
+data/*
+!data/payment_accounts.example.json
