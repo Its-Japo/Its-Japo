@@ -54,7 +54,9 @@ jobs:
             --exclude "index.html" \
             --exclude "*.json" \
             --exclude "sitemap.xml" \
-            --exclude "robots.txt"
+            --exclude "robots.txt" \
+            --exclude "email/*"
+          # email/ is owned by deploy-email-signature.yml; --delete must not touch it
 
           # Upload index.html with no-cache for immediate updates
           aws s3 cp dist/index.html s3://${{ env.S3_BUCKET }}/index.html \
