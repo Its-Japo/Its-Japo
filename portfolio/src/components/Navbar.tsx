@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { navigation, personalInfo } from "../data/portfolioData";
+import { navigation } from "../data/portfolioData";
+import { BrandMark } from "./BrandMark";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,13 +23,7 @@ export function Navbar() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between">
-          <a
-            href="#top"
-            className="font-bold text-lg tracking-tight text-bone hover:text-magenta transition-colors"
-            style={{ fontVariationSettings: '"wdth" 80' }}
-          >
-            {personalInfo.name}
-          </a>
+          <BrandMark />
 
           <ul className="hidden md:flex items-center gap-8">
             {navigation.map((item) => (
