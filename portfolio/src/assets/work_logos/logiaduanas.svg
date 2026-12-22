@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 139.12 75.32">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #FFFFFF;
+      }
+    </style>
+    <!-- Mask for truck cab window -->
+    <mask id="cab-mask-light">
+      <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+      <polygon points="9.37 51.9 30.56 51.9 30.56 40.01 17.41 40.01 9.37 51.9" fill="black"/>
+    </mask>
+    <!-- Mask for trailer circles -->
+    <mask id="trailer-mask-light">
+      <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+      <circle cx="92.89" cy="44.43" r="2.41" fill="black"/>
+      <circle cx="102" cy="44.43" r="2.41" fill="black"/>
+      <circle cx="111.11" cy="44.43" r="2.41" fill="black"/>
+    </mask>
+  </defs>
+  <g id="Layer_3" data-name="Layer 3">
+    <!-- Truck cab with window cutout -->
+    <path class="cls-1" d="M34.33,35.84v38.98H3.77s-3.12-.57-3.27-3.23v-17.62s.62-1.94,2.91-2.45l10.99-15.68h19.93Z" mask="url(#cab-mask-light)"/>
+    <!-- Main trailer body -->
+    <path class="cls-1" d="M38.35,74.82v-22.91h18.55c1.51-.12,1.85.17,2-.64.07-.35-.25-.69-.36-.81-2.79-3.06-11.92-11.49-10.27-11.48,0,0-.26,0,0,0,4.8.07,13.18,0,13.18,0v-12.88h77.11s1.32-.8-9.4,10.53l-45.19.35c-3.96-.1-16.6,1.49-16.6,18.06h31.28l10.05,10.01,11.65-.08.13-9.93h17.82v19.78H38.35Z"/>
+    <path class="cls-1" d="M104.41,55.04h13.22v7.06h-8.17s-8.61-7.06-5.05-7.06Z"/>
+    <!-- Trailer front with circles cutout -->
+    <path class="cls-1" d="M71.29,51.9h67.01v-20.96l-8.25,9.06h-45.18c-1.79,0-11.87,0-13.57,11.89Z" mask="url(#trailer-mask-light)"/>
+    <polygon class="cls-1" points="115.27 23.13 115.14 12.85 122.41 12.85 122.54 23.13 115.27 23.13"/>
+    <polygon class="cls-1" points="90.24 23.13 90.12 12.85 97.39 12.85 97.52 23.13 90.24 23.13"/>
+    <path class="cls-1" d="M58.31,23.13h29.06v-13.35h12.9v13.35h12.3v-13.35h12.86v13.35h12.88l.27-22.63H62.78c-13.15,0-24.43,13.4-24.43,22.28v26.74s6.42,0,13.06,0c2.74,0,.13-2.43.13-2.43l-6.45-6.6s-4.66-4.66-.32-4.66h13.74l-.2-12.71Z"/>
+  </g>
+</svg>

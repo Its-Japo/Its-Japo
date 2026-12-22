@@ -20,13 +20,27 @@ export function Experience() {
                   {exp.startDate} to {exp.endDate}
                 </p>
                 {exp.logo && (
-                  <div className="mt-4 inline-flex h-16 items-center rounded-xl bg-bone px-4">
-                    <img src={exp.logo} alt={exp.company} className="max-h-10 w-auto max-w-[160px] object-contain" />
+                  <div className="mt-4 inline-flex h-16 items-center gap-3 rounded-2xl bg-ink-2 px-5 ring-1 ring-line">
+                    <img
+                      src={exp.logo}
+                      alt={exp.logoText ? "" : exp.company}
+                      className={`w-auto object-contain ${exp.logoText ? "h-8" : "max-h-9 max-w-[150px]"}`}
+                    />
+                    {exp.logoText && (
+                      <span className="text-lg font-bold tracking-tight text-bone">{exp.logoText}</span>
+                    )}
                   </div>
                 )}
               </div>
               <div className="max-w-[65ch]">
-                <h3 className="text-2xl sm:text-3xl font-semibold text-bone">{exp.position}</h3>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-bone">
+                  {exp.position}
+                  {exp.type && (
+                    <span className="ml-3 align-middle rounded-full bg-magenta/15 px-3 py-1 text-sm font-medium text-magenta">
+                      {exp.type}
+                    </span>
+                  )}
+                </h3>
                 <p className="mt-1 text-lg text-dust">
                   {exp.company}, {exp.location}
                 </p>
@@ -38,7 +52,9 @@ export function Experience() {
                     ))}
                   </ul>
                 )}
-                <p className="mt-5 text-sm text-dust/80">{exp.technologies.join(", ")}</p>
+                {exp.technologies.length > 0 && (
+                  <p className="mt-5 text-sm text-dust/80">{exp.technologies.join(", ")}</p>
+                )}
               </div>
             </div>
           </li>

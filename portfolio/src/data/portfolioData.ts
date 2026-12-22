@@ -45,6 +45,9 @@ import lg2 from "../assets/projects/lg_01.webp";
 // Work logos
 import paggoLogo from "../assets/work_logos/paggo.webp";
 import calzadoRoyLogo from "../assets/work_logos/Logo-Calzado-Roy-Blanco.webp";
+import logiaduanasLogo from "../assets/work_logos/logiaduanas.svg";
+import alfoilLogo from "../assets/work_logos/alfoil.webp";
+import evolucionaLogo from "../assets/work_logos/evoluciona.webp";
 
 
 
@@ -258,12 +261,16 @@ export interface Experience {
   achievements: string[];
   technologies: string[];
   logo?: string;
+  /** Shown beside the logo when the logo is an icon without the company name */
+  logoText?: string;
+  /** e.g. "Freelance" */
+  type?: string;
 }
 
 export const experiences: Experience[] = [
   {
     id: "exp-1",
-    company: "Paggoapp",
+    company: "Paggo",
     position: "Full Stack Software Engineer",
     location: "Guatemala City, Guatemala",
     startDate: "2025",
@@ -277,6 +284,42 @@ export const experiences: Experience[] = [
     ],
     technologies: ["React", "Node.js", "Express", "MySQL", "Docker", "AWS", "Linux"],
     logo: paggoLogo,
+  },
+  {
+    id: "exp-logiaduanas",
+    company: "Logiaduanas",
+    position: "Full Stack Developer",
+    type: "Freelance",
+    location: "Guatemala",
+    startDate: "2025",
+    endDate: "Present",
+    description:
+      "I built the core operations system Logiaduanas runs on, where every customs procedure for their clients is managed.",
+    achievements: [
+      "Brought their whole customs workflow into one system, with the goal of modernizing customs work in Guatemala",
+      "Automated the Excel files and repetitive steps the team used to do by hand",
+      "Added a chat so the team can talk with their clients inside the system",
+    ],
+    technologies: ["TypeScript", "Bun", "Node.js", "MySQL", "AWS"],
+    logo: logiaduanasLogo,
+    logoText: "Logiaduanas",
+  },
+  {
+    id: "exp-alfoil",
+    company: "Alfoil",
+    position: "Full Stack Developer",
+    type: "Freelance",
+    location: "Guatemala",
+    startDate: "2026",
+    endDate: "Present",
+    description:
+      "I built Alfoil's core operations system so they can follow factory production in real time.",
+    achievements: [
+      "Real-time production tracking straight from the factory floor",
+      "Inventory, HR, customers, and invoicing in one place",
+    ],
+    technologies: ["TypeScript", "React", "Bun", "Rust", "PostgreSQL", "Redis", "MQTT", "AWS"],
+    logo: alfoilLogo,
   },
   {
     id: "exp-2",
@@ -294,6 +337,23 @@ export const experiences: Experience[] = [
     ],
     technologies: ["Javascript", "Typescript", "Angular", "NextJS", "Node.js", "Express", "Java", "Spring Boot", "Oracle", "Linux"],
     logo: calzadoRoyLogo,
+  },
+  {
+    id: "exp-evoluciona",
+    company: "Evoluciona",
+    position: "Internal Technician",
+    location: "Guatemala City, Guatemala",
+    startDate: "2021",
+    endDate: "2023",
+    description:
+      "I kept the company's internal technical operations in order and looked for ways to make processes more efficient.",
+    achievements: [
+      "Monitored the internal network and supported the technical team",
+      "Rolled out new software across the company",
+      "Built internal tools to keep processes under control",
+    ],
+    technologies: ["QNAP"],
+    logo: evolucionaLogo,
   },
 ];
 
