@@ -57,6 +57,17 @@ export function About() {
               Download my résumé
             </a>
           )}
+          {personalInfo.resumeUrlEs && (
+            <a
+              href={personalInfo.resumeUrlEs}
+              target="_blank"
+              rel="noopener noreferrer"
+              lang="es"
+              className="ml-5 text-dust underline decoration-line hover:text-ember hover:decoration-ember transition-colors"
+            >
+              Versión en español
+            </a>
+          )}
         </aside>
       </div>
     </Section>

@@ -62,6 +62,7 @@ export const personalInfo = {
   timezone: "UTC-6",
   avatar: itsJapo,
   resumeUrl: "/resume/JoaquinPuente_Resume.pdf", // Served from public/resume/
+  resumeUrlEs: "/resume/JoaquinPuente_CV_ES.pdf",
   social: {
     linkedin: "https://www.linkedin.com/in/joaquin-puente/",
     github: "https://github.com/Its-Japo",
@@ -355,7 +356,7 @@ export const certificates: Certificate[] = [
     id: "Udemy1",
     title: "MEAN Full-Stack Developer",
     issuer: "Udemy",
-    date: "2024",
+    date: "2023",
     description: "Full Stack software development using the MEAN Stack",
     file: "/certificates/MEANStackDeveloper.pdf",
     thumbnail: certMean,
