@@ -1,94 +1,163 @@
 @import "tailwindcss";
 
-/*
- * Force Tailwind to include these animation utility classes
- * (needed because they're applied dynamically via JS)
- */
 @theme {
-  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --color-void: #000000;
+  --color-ink: #150b11;
+  --color-ink-2: #1f1119;
+  --color-line: #33202b;
+  --color-bone: #f6eef2;
+  --color-dust: #b3a1ab;
+  --color-magenta: #ff2d95;
+  --color-ember: #ff7a1a;
+
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Scroll animation utilities - defined explicitly for dynamic class application */
-.scroll-animate-hidden {
-  opacity: 0;
-  transform: translateY(2rem);
-}
-
-.scroll-animate-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #1a1a2e;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #4a5568;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #22d3ee;
-}
-
-/* Smooth scroll */
 html {
   scroll-behavior: smooth;
+  background: var(--color-void);
+  color-scheme: dark;
 }
 
-/* Custom animations */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
+body {
+  background: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-magenta);
+  color: var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+input,
+textarea {
+  caret-color: var(--color-magenta);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* Scrollbar */
+* {
+  scrollbar-color: var(--color-line) var(--color-void);
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+  border: 2px solid var(--color-void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-magenta);
+}
+
+/* Display type: condensed, heavy, tight */
+.type-display {
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.type-heading {
+  font-variation-settings: "wdth" 80, "opsz" 72;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+/* Page-wide light: two soft pools of colour fixed behind everything */
+.ambient-light {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(40vmax 40vmax at 8% 18%, rgb(255 45 149 / 0.16), transparent 70%),
+    radial-gradient(38vmax 38vmax at 96% 88%, rgb(255 122 26 / 0.12), transparent 70%);
+}
+
+/* Hero entrance: the one orchestrated moment on the page */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+    filter: blur(12px);
   }
-  50% {
-    transform: translateY(-10px);
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
   }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-/* Animated gradient text */
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
+@keyframes hero-text {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.animate-gradient {
-  animation: gradient-shift 3s ease infinite;
+.hero-photo {
+  animation: hero-rise 1.4s var(--ease-out-expo) both;
 }
 
-/* Line clamp utility */
+.hero-line {
+  animation: hero-text 1s var(--ease-out-expo) both;
+}
+
+/* Scroll reveal: short, calm, once. --d is the element's order within its group */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0) * 70ms);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-photo,
+  .hero-line {
+    animation: none;
+  }
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

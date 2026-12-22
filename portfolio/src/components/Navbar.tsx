@@ -7,79 +7,69 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleClick = (href: string) => {
-    setIsOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-gray-900/95 backdrop-blur-sm shadow-lg" : "bg-transparent"
+      aria-label="Main"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || isOpen ? "bg-void border-b border-line" : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex h-16 items-center justify-between">
           <a
-            href="#"
-            className="text-xl font-bold text-white hover:text-cyan-400 transition-colors"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            href="#top"
+            className="font-bold text-lg tracking-tight text-bone hover:text-magenta transition-colors"
+            style={{ fontVariationSettings: '"wdth" 80' }}
           >
-            {personalInfo.name.split(" ")[0]}
-            <span className="text-cyan-400">.</span>
+            {personalInfo.name}
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <ul className="hidden md:flex items-center gap-8">
             {navigation.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => handleClick(item.href)}
-                className="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium"
-              >
-                {item.name}
-              </button>
+              <li key={item.name}>
+                <a
+                  href={item.href}
+                  className="text-sm font-medium text-dust hover:text-bone transition-colors"
+                >
+                  {item.name}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Mobile menu button */}
           <button
-            className="md:hidden text-gray-300 hover:text-white"
-            onClick={() => setIsOpen(!isOpen)}
+            type="button"
+            className="md:hidden p-2 -mr-2 text-bone"
+            onClick={() => setIsOpen((v) => !v)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-gray-900/95 backdrop-blur-sm">
-          <div className="px-4 py-4 space-y-2">
-            {navigation.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => handleClick(item.href)}
-                className="block w-full text-left px-4 py-2 text-gray-300 hover:text-cyan-400 hover:bg-gray-800/50 rounded-lg transition-colors"
+        <ul id="mobile-menu" className="md:hidden px-4 pb-6 space-y-1">
+          {navigation.map((item) => (
+            <li key={item.name}>
+              <a
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="block rounded-xl px-4 py-3 text-lg text-bone hover:bg-ink-2 transition-colors"
               >
                 {item.name}
-              </button>
-            ))}
-          </div>
-        </div>
+              </a>
+            </li>
+          ))}
+        </ul>
       )}
     </nav>
   );

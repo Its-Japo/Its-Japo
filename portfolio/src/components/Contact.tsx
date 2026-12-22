@@ -2,7 +2,8 @@ import { useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import { Send, Mail, MapPin, Loader2, CheckCircle, AlertCircle } from "lucide-react";
 import { personalInfo, emailjsConfig } from "../data/portfolioData";
-import { AnimatedSection } from "./AnimatedSection";
+import { Section } from "./Section";
+import { revealOrder } from "../hooks/useReveal";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -29,7 +30,7 @@ export function Contact() {
     ) {
       setStatus("error");
       setErrorMessage(
-        "Contact form is not configured yet. Please email me directly."
+        "The contact form isn't set up yet. Email me directly at the address on the left."
       );
       return;
     }
@@ -55,189 +56,141 @@ export function Contact() {
       setTimeout(() => setStatus("idle"), 5000);
     } catch (error) {
       setStatus("error");
-      setErrorMessage("Failed to send message. Please try again or email me directly.");
+      setErrorMessage("The message didn't go through. Try again in a minute, or email me directly.");
       console.error("EmailJS error:", error);
     }
   };
 
+  const field =
+    "w-full rounded-xl bg-ink-2 px-4 py-3.5 text-bone placeholder:text-dust/60 ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-magenta transition-shadow";
+
   return (
-    <section id="contact" className="py-20 bg-gray-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection variant="fadeUp" className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Get in <span className="text-cyan-400">Touch</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 mx-auto rounded-full" />
-          <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
-            Have a project in mind or want to collaborate? Feel free to reach out!
-          </p>
-        </AnimatedSection>
-
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Info */}
-          <AnimatedSection variant="fadeRight" delay={200}>
-            <h3 className="text-2xl font-semibold text-white mb-6">
-              Let's work together
-            </h3>
-            <p className="text-gray-400 mb-8">
-              I'm always open to discussing new projects, ideas, or
-              opportunities to be part of your vision. Whether you have a question
-              or just want to say hi, I'll try my best to get back to you!
+    <Section
+      id="contact"
+      title="Let's talk"
+      intro="Got a project, a role, or just a question? Send me a message and I'll get back to you, usually within a couple of days."
+    >
+      <div className="grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-20">
+        <div data-reveal style={revealOrder(1)} className="space-y-8">
+          <div>
+            <p className="text-sm font-semibold text-dust">Email</p>
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="mt-1 inline-flex items-center gap-2 text-xl sm:text-2xl font-semibold text-bone underline decoration-magenta decoration-2 hover:text-magenta transition-colors break-all"
+            >
+              <Mail size={22} aria-hidden className="shrink-0" />
+              {personalInfo.email}
+            </a>
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-dust">Location</p>
+            <p className="mt-1 inline-flex items-center gap-2 text-xl text-bone">
+              <MapPin size={22} aria-hidden className="text-ember" />
+              {personalInfo.location}
             </p>
+          </div>
+          <p className="text-dust italic max-w-[40ch]">{personalInfo.tagline}</p>
+        </div>
 
-            <div className="space-y-4">
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="flex items-center gap-4 p-4 bg-gray-800/50 rounded-xl border border-gray-700/50 hover:border-cyan-400/30 transition-colors group"
-              >
-                <div className="p-3 bg-cyan-400/10 rounded-lg text-cyan-400 group-hover:bg-cyan-400/20 transition-colors">
-                  <Mail size={24} />
-                </div>
-                <div>
-                  <p className="text-gray-400 text-sm">Email</p>
-                  <p className="text-white">{personalInfo.email}</p>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-4 p-4 bg-gray-800/50 rounded-xl border border-gray-700/50">
-                <div className="p-3 bg-cyan-400/10 rounded-lg text-cyan-400">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <p className="text-gray-400 text-sm">Location</p>
-                  <p className="text-white">{personalInfo.location}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Coffee CTA */}
-            <div className="mt-8 p-6 bg-gradient-to-r from-cyan-900/20 to-purple-900/20 rounded-xl border border-cyan-400/20">
-              <p className="text-gray-300 italic">
-                "I accept Visa, Mastercard and Coffee" ☕
-              </p>
-            </div>
-          </AnimatedSection>
-
-          {/* Contact Form */}
-          <AnimatedSection variant="fadeLeft" delay={300}>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  required
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition-colors"
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition-colors"
-                  placeholder="your@email.com"
-                />
-              </div>
-            </div>
-
+        <form data-reveal style={revealOrder(2)} onSubmit={handleSubmit} className="space-y-5">
+          <div className="grid sm:grid-cols-2 gap-5">
             <div>
-              <label
-                htmlFor="subject"
-                className="block text-sm font-medium text-gray-300 mb-2"
-              >
-                Subject
+              <label htmlFor="name" className="block text-sm font-semibold text-dust mb-2">
+                Your name
               </label>
               <input
                 type="text"
-                id="subject"
+                id="name"
+                name="name"
+                autoComplete="name"
                 required
-                value={formData.subject}
-                onChange={(e) =>
-                  setFormData({ ...formData, subject: e.target.value })
-                }
-                className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition-colors"
-                placeholder="What's this about?"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className={field}
               />
             </div>
-
             <div>
-              <label
-                htmlFor="message"
-                className="block text-sm font-medium text-gray-300 mb-2"
-              >
-                Message
+              <label htmlFor="email" className="block text-sm font-semibold text-dust mb-2">
+                Your email
               </label>
-              <textarea
-                id="message"
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autoComplete="email"
                 required
-                rows={5}
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-                className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition-colors resize-none"
-                placeholder="Tell me about your project..."
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className={field}
               />
             </div>
+          </div>
 
-            {/* Status Messages */}
+          <div>
+            <label htmlFor="subject" className="block text-sm font-semibold text-dust mb-2">
+              Subject
+            </label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              required
+              value={formData.subject}
+              onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+              className={field}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="message" className="block text-sm font-semibold text-dust mb-2">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows={6}
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              className={`${field} resize-y`}
+              placeholder="Tell me a little about what you have in mind"
+            />
+          </div>
+
+          <div aria-live="polite">
             {status === "success" && (
-              <div className="flex items-center gap-2 p-4 bg-green-900/20 border border-green-500/30 rounded-lg text-green-400">
-                <CheckCircle size={20} />
-                <span>Message sent successfully! I'll get back to you soon.</span>
-              </div>
+              <p className="flex items-center gap-2 rounded-xl bg-emerald-950/60 p-4 text-emerald-300">
+                <CheckCircle size={20} aria-hidden />
+                Message sent. I'll reply to the email you gave me.
+              </p>
             )}
-
             {status === "error" && (
-              <div className="flex items-center gap-2 p-4 bg-red-900/20 border border-red-500/30 rounded-lg text-red-400">
-                <AlertCircle size={20} />
-                <span>{errorMessage}</span>
-              </div>
+              <p className="flex items-center gap-2 rounded-xl bg-red-950/60 p-4 text-red-300">
+                <AlertCircle size={20} aria-hidden />
+                {errorMessage}
+              </p>
             )}
+          </div>
 
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="w-full px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-            >
-              {status === "sending" ? (
-                <>
-                  <Loader2 size={20} className="animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  <Send size={20} />
-                  Send Message
-                </>
-              )}
-            </button>
-          </form>
-          </AnimatedSection>
-        </div>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-magenta px-8 py-3.5 font-semibold text-void hover:bg-ember transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {status === "sending" ? (
+              <>
+                <Loader2 size={20} className="animate-spin" aria-hidden />
+                Sending…
+              </>
+            ) : (
+              <>
+                <Send size={20} aria-hidden />
+                Send message
+              </>
+            )}
+          </button>
+        </form>
       </div>
-    </section>
+    </Section>
   );
 }

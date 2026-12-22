@@ -1,62 +1,46 @@
 import { techStack } from "../data/portfolioData";
-import { AnimatedSection } from "./AnimatedSection";
+import { Section } from "./Section";
+import { revealOrder } from "../hooks/useReveal";
 
-// Using skillicons.dev for tech icons
-const getSkillIconUrl = (icons: string[]) => {
-  return `https://skillicons.dev/icons?i=${icons.join(",")}`;
-};
+const iconUrl = (icon: string) => `https://skillicons.dev/icons?i=${icon}`;
 
 export function TechStack() {
-  const categories = Object.entries(techStack);
-
   return (
-    <section id="skills" className="py-20 bg-gray-800/50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection variant="fadeUp" className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Tech <span className="text-cyan-400">Stack</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 mx-auto rounded-full" />
-          <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
-            Technologies and tools I work with to bring ideas to life
-          </p>
-        </AnimatedSection>
-
-        <div className="space-y-12">
-          {categories.map(([key, category], index) => (
-            <AnimatedSection
-              key={key}
-              variant="fadeUp"
-              delay={index * 150}
-              className="text-center"
-            >
-              <h3 className="text-xl font-semibold text-white mb-6">
-                {category.title}
-              </h3>
-              <div className="flex flex-wrap justify-center gap-4">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group relative px-4 py-3 bg-gray-800 rounded-lg border border-gray-700/50 hover:border-cyan-400/50 transition-all hover:scale-105"
-                  >
-                    <span className="text-gray-300 group-hover:text-white transition-colors">
-                      {skill.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              {/* Skillicons image row */}
-              <div className="mt-6">
-                <img
-                  src={getSkillIconUrl(category.skills.map((skill) => skill.icon))}
-                  alt={`${category.title} icons`}
-                  className="mx-auto"
-                />
-              </div>
-            </AnimatedSection>
-          ))}
-        </div>
+    <Section
+      id="skills"
+      title="Tools I reach for"
+      intro="The languages, frameworks, and services I've shipped real work with."
+    >
+      <div className="divide-y divide-line border-y border-line">
+        {Object.entries(techStack).map(([key, category]) => (
+          <div
+            key={key}
+            data-reveal
+            style={revealOrder(1)}
+            className="grid md:grid-cols-[14rem_1fr] gap-4 md:gap-10 py-8"
+          >
+            <h3 className="text-lg font-semibold text-bone">{category.title}</h3>
+            <ul className="flex flex-wrap gap-2.5">
+              {category.skills.map((skill) => (
+                <li
+                  key={skill.name}
+                  className="inline-flex items-center gap-2 rounded-full bg-ink-2 py-1.5 pl-1.5 pr-4 text-sm text-bone"
+                >
+                  <img
+                    src={iconUrl(skill.icon)}
+                    alt=""
+                    width={24}
+                    height={24}
+                    loading="lazy"
+                    className="size-6 rounded-full"
+                  />
+                  {skill.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

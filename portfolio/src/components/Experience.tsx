@@ -1,108 +1,49 @@
-import { Briefcase, MapPin, Calendar } from "lucide-react";
 import { experiences } from "../data/portfolioData";
-import { AnimatedSection } from "./AnimatedSection";
+import { Section } from "./Section";
+import { revealOrder } from "../hooks/useReveal";
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 bg-gray-800/50">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection variant="fadeUp" className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Work <span className="text-cyan-400">Experience</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 mx-auto rounded-full" />
-        </AnimatedSection>
-
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gray-700 transform md:-translate-x-1/2" />
-
-          {experiences.map((exp, index) => (
-            <AnimatedSection
-              key={exp.id}
-              variant={index % 2 === 0 ? "fadeRight" : "fadeLeft"}
-              delay={index * 200}
-              className={`relative mb-12 md:w-1/2 ${
-                index % 2 === 0
-                  ? "md:pr-12 md:ml-0"
-                  : "md:pl-12 md:ml-auto"
+    <Section id="experience" title="Where I've worked">
+      <ol className="relative border-l-2 border-line ml-2 space-y-16">
+        {experiences.map((exp, idx) => (
+          <li key={exp.id} data-reveal style={revealOrder(1)} className="relative pl-8 sm:pl-12">
+            <span
+              aria-hidden
+              className={`absolute -left-[9px] top-2 size-4 rounded-full ring-4 ring-void ${
+                idx === 0 ? "bg-magenta" : "bg-ember"
               }`}
-            >
-              {/* Timeline dot */}
-              <div
-                className={`absolute top-0 w-4 h-4 bg-cyan-400 rounded-full border-4 border-gray-900 ${
-                  index % 2 === 0
-                    ? "left-0 md:left-auto md:-right-2 transform md:translate-x-1/2"
-                    : "left-0 md:-left-2 transform md:-translate-x-1/2"
-                }`}
-              />
-
-              {/* Content */}
-              <div className="ml-8 md:ml-0 p-6 bg-gray-800/50 rounded-xl border border-gray-700/50 hover:border-cyan-400/30 transition-colors">
-                <div className="flex flex-col items-center gap-4 mb-4">
-                  {exp.logo ? (
-                    <img
-                      src={exp.logo}
-                      alt={exp.company}
-                      className="h-[60px] w-auto max-w-[200px] object-contain"
-                    />
-                  ) : (
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-cyan-400/20 to-purple-500/20 flex items-center justify-center">
-                      <Briefcase className="w-6 h-6 text-cyan-400" />
-                    </div>
-                  )}
-                  <div>
-                    <h3 className="text-xl font-semibold text-white">
-                      {exp.position}
-                    </h3>
-                    <p className="text-cyan-400 font-medium">{exp.company}</p>
+            />
+            <div className="grid lg:grid-cols-[16rem_1fr] gap-6 lg:gap-12">
+              <div>
+                <p className="text-sm font-semibold text-dust tabular-nums">
+                  {exp.startDate} to {exp.endDate}
+                </p>
+                {exp.logo && (
+                  <div className="mt-4 inline-flex h-16 items-center rounded-xl bg-bone px-4">
+                    <img src={exp.logo} alt={exp.company} className="max-h-10 w-auto max-w-[160px] object-contain" />
                   </div>
-                </div>
-
-                <div className="flex flex-wrap gap-4 text-sm text-gray-400 mb-4">
-                  <div className="flex items-center gap-1">
-                    <MapPin size={14} />
-                    <span>{exp.location}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Calendar size={14} />
-                    <span>
-                      {exp.startDate} - {exp.endDate}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-gray-300 mb-4">{exp.description}</p>
-
+                )}
+              </div>
+              <div className="max-w-[65ch]">
+                <h3 className="text-2xl sm:text-3xl font-semibold text-bone">{exp.position}</h3>
+                <p className="mt-1 text-lg text-dust">
+                  {exp.company}, {exp.location}
+                </p>
+                <p className="mt-5 text-lg leading-relaxed text-bone/90">{exp.description}</p>
                 {exp.achievements.length > 0 && (
-                  <ul className="space-y-2 mb-4">
-                    {exp.achievements.map((achievement, i) => (
-                      <li
-                        key={i}
-                        className="text-gray-400 text-sm flex items-start gap-2"
-                      >
-                        <span className="text-cyan-400 mt-1.5">•</span>
-                        <span>{achievement}</span>
-                      </li>
+                  <ul className="mt-4 space-y-2 list-disc pl-5 marker:text-ember text-bone/90">
+                    {exp.achievements.map((a) => (
+                      <li key={a}>{a}</li>
                     ))}
                   </ul>
                 )}
-
-                <div className="flex flex-wrap gap-2">
-                  {exp.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <p className="mt-5 text-sm text-dust/80">{exp.technologies.join(", ")}</p>
               </div>
-            </AnimatedSection>
-          ))}
-        </div>
-      </div>
-    </section>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 }

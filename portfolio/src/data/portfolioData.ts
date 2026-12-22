@@ -4,7 +4,13 @@
 // ============================================
 
 // Profile picture
-import itsJapo from "../assets/me.webp"
+import itsJapo from "../assets/me-cutout.webp";
+// Certificate thumbnails (first page of each PDF, rendered to WebP)
+import certReactMid from "../assets/certificates/ReactMid.webp";
+import certReactJr from "../assets/certificates/ReactJr.webp";
+import certAws from "../assets/certificates/AWSCloudArchitect.webp";
+import certPm from "../assets/certificates/ProjectManagement.webp";
+import certMean from "../assets/certificates/MEANStackDeveloper.webp";
 // Project images - Document Manager
 import gdLoginImg from "../assets/projects/gdLogin.webp";
 import gdFileTreeImg from "../assets/projects/gdFileTree.webp";
@@ -44,27 +50,30 @@ import calzadoRoyLogo from "../assets/work_logos/Logo-Calzado-Roy-Blanco.webp";
 
 export const personalInfo = {
   name: "Joaquin Puente",
+  firstName: "Joaquin",
+  lastName: "Puente",
   profession: "Full Stack Software Engineer",
   title: "Computer Scientist & Mathematician",
-  tagline: "The real currency should be coffee",
+  intro:
+    "I build web products end to end, from the database schema to the button you click. Lately that means AI agents that take the tedious parts of a job off people's plates.",
+  tagline: "Powered by coffee, which honestly should be a currency.",
   email: "joaquin.puenteg@outlook.com",
   location: "Guatemala City, Guatemala",
   timezone: "UTC-6",
-  avatar: itsJapo,// Add your avatar URL or leave empty for initials
+  avatar: itsJapo,
   resumeUrl: "/resume/JoaquinPuente_Resume.pdf", // Served from public/resume/
   social: {
     linkedin: "https://www.linkedin.com/in/joaquin-puente/",
-    github: "https://github.com/Its-Japo", // Update with your GitHub
+    github: "https://github.com/Its-Japo",
   },
 };
 
 export const aboutMe = {
-  bio: `I'm a passionate Full Stack Software Engineer currently working at Paggo.
-  I specialize in building scalable web applications and have a strong interest in Cloud Computing,
-  AI, Machine Learning, LLMs, Cybersecurity, and Mathematics.
-
-  I'm always eager to learn new technologies and currently exploring autonomous agent development.
-  Open to collaborations, mentorship opportunities, freelance work, and exciting new challenges.`,
+  paragraphs: [
+    "Hi, I'm Joaquin. I'm a software engineer at Paggo, where I spend most of my days building AI agents and internal tools so the back office can stop doing by hand what a computer should be doing.",
+    "I studied computer science and math, so I tend to get curious about why something works, not only whether it does. That curiosity keeps pulling me toward cloud architecture, LLMs, security, and lately, autonomous agents.",
+    "I'm open to freelance work, collaborations, mentoring, and new challenges. If you have something in mind, or just want to trade notes over coffee, write me.",
+  ],
   highlights: [
     "Full Stack Development",
     "Cloud Architecture",
@@ -153,9 +162,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "logiaduanas",
-    title: "Logiaduanas GT core operations system",
-    description: "Core operations system for Logiaduanas",
-    longDescription: `This is the core operations system for Logiaduanas SA, in here they can manage all their processes, generate their excel files, chat with their clients and automate their operations`,
+    title: "Logiaduanas operations system",
+    description: "The system a customs agency runs its whole day on",
+    longDescription: `Logiaduanas SA runs its core operations on this system. The team manages every process in one place, generates the Excel files they used to build by hand, chats with their clients, and automates the repetitive steps of their workflow.`,
     technologies: ["Bun", "MySQL", "NodeJs", "AWS", "Typescript"],
     image: lg1,
     images: [lg2],
@@ -165,11 +174,9 @@ export const projects: Project[] = [
   },
   {
     id: "aiBusinessClassifier",
-    title: "Ai Business Classifier",
-    description: "Autonomous AI agent to investigate businesses and accept/deny service",
-    longDescription: `Developed an AI autonomous agent that investigates the submitted images and web
-    pressence to automate the desition making process originally made by the risks and monitoring deparment
-    to allow or deny service to each business.`,
+    title: "AI Business Classifier",
+    description: "An AI agent that vets new businesses before they get service",
+    longDescription: `The risk and monitoring team used to review every business by hand before approving it. I built an autonomous agent that looks at the submitted images and the business's presence online, then recommends whether to approve or deny service, so the team only steps in on the hard calls.`,
     technologies: ["Python", "MySQL", "OpenAI", "Google Cloud"],
     image: rsAiAgentImg,
     images: [],
@@ -180,12 +187,8 @@ export const projects: Project[] = [
   {
     id: "documentManager",
     title: "Document Manager",
-    description: "Full stack solution for document management",
-    longDescription: `Developed a fill stack application for document management
-    for advanced search using personalized fields with dynamic datatypes. The application
-    allowed users to collect documents, save them in a file tree and adjust search indexes.
-    The project also allowed users to configure a role based permission system with fully
-    customizable permisssions defined by the user.`,
+    description: "Find any document with search fields you define yourself",
+    longDescription: `A full stack document manager built around search. Users collect documents into a file tree, define their own search fields with dynamic data types, and tune the indexes behind them. Admins get a role-based permission system where every permission is configurable.`,
     technologies: ["PostgreSQL", "Rust", "Angular", "AWS"],
     image: gdLoginImg,
     images: [gdSearchCriteriaImg, gdSearchResultImg, gdFileTreeImg, gdFileViewerImg],
@@ -195,11 +198,9 @@ export const projects: Project[] = [
   },
   {
     id: "currentBM",
-    title: "Current - Budget Manager",
-    description: "Web application for users to track expenses with currency convertion",
-    longDescription: `Developed a web utility for users to track in a very organized and
-    meticulous way their expenses. Setting un email alerts, budget limits, dashboard for tracking
-    categories and setting up different accounts`,
+    title: "Current, budget manager",
+    description: "Track expenses across accounts and currencies",
+    longDescription: `A budgeting app for people who like to know exactly where their money goes. You can set up several accounts, convert between currencies, set budget limits with email alerts, and follow your spending by category on a dashboard.`,
     technologies: ["Next.js", "Vue.js", "AWS", "DynamoDB"],
     image: cbm0,
     images: [cbm1, cbm2, cbm3, cbm4, cbm5, cbm6],
@@ -210,12 +211,8 @@ export const projects: Project[] = [
   {
     id: "helpdesk",
     title: "Helpdesk Platform",
-    description: "Multi-tenant helpdesk platform with real-time ticket management",
-    longDescription: `Built a comprehensive multi-tenant helpdesk platform with serverless architecture
-    on AWS. Features include real-time ticket updates via WebSocket, role-based access control
-    (Platform Admin, Organization Admin, Service Agent, Client), email notifications via SES,
-    and a single-table DynamoDB design for efficient data access. Infrastructure fully managed
-    with Terraform for reproducible deployments.`,
+    description: "A multi-tenant helpdesk where tickets update in real time",
+    longDescription: `A serverless helpdesk on AWS that several organizations can share. Tickets update live over WebSockets, each role (platform admin, organization admin, agent, client) sees only what it should, and email notifications go out through SES. Data lives in a single-table DynamoDB design, and the whole infrastructure is defined in Terraform so it can be rebuilt from scratch.`,
     technologies: ["React", "TypeScript", "AWS Lambda", "DynamoDB", "WebSocket", "Terraform"],
     image: hd1,
     images: [hd2, hd3],
@@ -226,11 +223,8 @@ export const projects: Project[] = [
   {
     id: "nyCloud",
     title: "nyCloud",
-    description: "Personal cloud storage platform with drag-and-drop file management",
-    longDescription: `Developed a personal cloud file storage platform inspired by Google Drive.
-    Features include drag-and-drop file uploads, folder organization, file sharing capabilities,
-    and secure authentication via AWS Cognito. Backend powered by Hono framework with S3 for
-    storage and DynamoDB for metadata. Includes file encryption at rest using AWS KMS.`,
+    description: "My own take on cloud file storage",
+    longDescription: `A personal cloud drive in the spirit of Google Drive. Drag files in, organize them into folders, and share them with others. Sign-in runs on AWS Cognito, the backend is built with Hono, files live in S3 encrypted at rest with KMS, and metadata sits in DynamoDB.`,
     technologies: ["React", "TypeScript", "Hono", "AWS S3", "DynamoDB", "Cognito"],
     image: ny1,
     images: [ny2, ny3],
@@ -240,12 +234,9 @@ export const projects: Project[] = [
   },
   {
     id: "fpMarker",
-    title: "Fingerprint Marking App",
-    description: "Web application for employees to mark assistance with fingerprint",
-    longDescription: `Developed a web application connected to HID fingerprint reader for
-    employees to mark down their entrance and exit times. Fully packed to work right out
-    of the box on every store and connected directly to the database. The project also counts
-    with `,
+    title: "Fingerprint attendance app",
+    description: "Employees clock in and out with their fingerprint",
+    longDescription: `A web app connected to HID fingerprint readers so store employees can record when they arrive and leave. It was packaged to work out of the box in every store and writes straight to the central database.`,
     technologies: ["Next.js", "Java", "Spring Boot", "MySQL"],
     image: mcMarkImg,
     images: [mcRegisterImg],
@@ -277,11 +268,11 @@ export const experiences: Experience[] = [
     startDate: "2025",
     endDate: "Present",
     description:
-      "Building and improving the suite of digital products paggo offers to their clients",
+      "I help build and improve the digital products Paggo offers its clients.",
     achievements: [
-      "Implemented AI agents and products to optimize back office workflows originally done manually",
-      "Implementation of security features for the mobile application.",
-      "Participated in agile development processes and sprint planning",
+      "Built AI agents that took over back office work the team used to do by hand",
+      "Added security features to the mobile app",
+      "Plan and ship work in agile sprints with the product team",
     ],
     technologies: ["React", "Node.js", "Express", "MySQL", "Docker", "AWS", "Linux"],
     logo: paggoLogo,
@@ -294,11 +285,11 @@ export const experiences: Experience[] = [
     startDate: "2024",
     endDate: "2025",
     description:
-      "Developed back office software to optimize all departments every day tasks",
+      "I built the back office software that every department used for its daily work.",
     achievements: [
-      "Developed and deployed services while keeping everything operational",
-      "Developed fully functional full stack applications with various stacks",
-      "Client support experience by providing IT support to all 74 stores",
+      "Shipped and deployed new services without taking existing ones down",
+      "Built full stack applications across several different stacks",
+      "Gave IT support to all 74 stores",
     ],
     technologies: ["Javascript", "Typescript", "Angular", "NextJS", "Node.js", "Express", "Java", "Spring Boot", "Oracle", "Linux"],
     logo: calzadoRoyLogo,
@@ -331,6 +322,7 @@ export const certificates: Certificate[] = [
     date: "2026",
     description: "React developer Mid level certification",
     file: "/certificates/ReactMid.pdf",
+    thumbnail: certReactMid,
   },
   {
     id: "ReactJrDeveloper",
@@ -339,14 +331,16 @@ export const certificates: Certificate[] = [
     date: "2026",
     description: "React developer Jr level certification",
     file: "/certificates/ReactJr.pdf",
+    thumbnail: certReactJr,
   },
   {
     id: "AWSCloudArchitect",
-    title: "AWS Cloud Architect",
+    title: "AWS Cloud Solutions Architect",
     issuer: "Amazon Web Services",
     date: "2025",
     description: "Cloud architecture and design certification",
     file: "/certificates/AWSCloudArchitect.pdf",
+    thumbnail: certAws,
   },
   {
     id: "GoogleProjectManager",
@@ -355,6 +349,7 @@ export const certificates: Certificate[] = [
     date: "2025",
     description: "Project management certification",
     file: "/certificates/ProjectManagement.pdf",
+    thumbnail: certPm,
   },
   {
     id: "Udemy1",
@@ -363,6 +358,7 @@ export const certificates: Certificate[] = [
     date: "2024",
     description: "Full Stack software development using the MEAN Stack",
     file: "/certificates/MEANStackDeveloper.pdf",
+    thumbnail: certMean,
   },
 
 ];
@@ -377,9 +373,9 @@ export const emailjsConfig = {
 
 export const navigation = [
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
   { name: "Certificates", href: "#certificates" },
+  { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];

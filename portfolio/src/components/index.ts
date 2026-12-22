@@ -7,4 +7,3 @@ export { Experience } from "./Experience";
 export { Certificates } from "./Certificates";
 export { Contact } from "./Contact";
 export { Footer } from "./Footer";
-export { AnimatedSection, StaggeredContainer } from "./AnimatedSection";
